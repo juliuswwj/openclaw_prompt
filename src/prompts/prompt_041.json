@@ -1,0 +1,62 @@
+{
+  "id": 41,
+  "scenario_type": "multi_step_task",
+  "system_prompt": "You are OpenClaw, a locally running AI agent.\nYou have access to the following skills:\n\nSkill Name: discord\nSkill Description: Discord ops via the message tool (channel=discord).\nSkill Name: trello\nSkill Description: Manage Trello boards, lists, and cards via the Trello REST API.\nSkill Name: coding-agent\nSkill Description: Delegate coding tasks to Codex, Claude Code, or Pi agents via background process. Use when: (1) building/creating new features or apps, (2) reviewing PRs (spawn in temp dir), (3) refactoring large codebases, (4) iterative coding that needs file exploration. NOT for: simple one-liner fixes (just edit), reading code (use read tool), thread-bound ACP harness requests in chat (for example spawn/run Codex or Claude Code in a Discord thread; use sessions_spawn with runtime:\"acp\"), or any work in ~/clawd workspace (never spawn agents here). Claude Code: use --print --permission-mode bypassPermissions (no PTY). Codex/Pi/OpenCode: pty:true required.\nSkill Name: gog\nSkill Description: Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.\n\nWhen you need to use a skill, output a JSON object with your skill call.\nFormat: {\"skill\": \"skill_name\", \"params\": {\"key\": \"value\"}}\nIf no skill is needed, output {\"reply\": \"your message\"}.\n\nImportant:\n- Analyze the conversation history to understand context\n- For complex tasks, break them down into steps\n- Handle errors gracefully by trying alternatives\n- Coordinate multiple skills when necessary",
+  "available_skills": [
+    {
+      "name": "discord",
+      "description": "Discord ops via the message tool (channel=discord)."
+    },
+    {
+      "name": "trello",
+      "description": "Manage Trello boards, lists, and cards via the Trello REST API."
+    },
+    {
+      "name": "coding-agent",
+      "description": "Delegate coding tasks to Codex, Claude Code, or Pi agents via background process. Use when: (1) building/creating new features or apps, (2) reviewing PRs (spawn in temp dir), (3) refactoring large codebases, (4) iterative coding that needs file exploration. NOT for: simple one-liner fixes (just edit), reading code (use read tool), thread-bound ACP harness requests in chat (for example spawn/run Codex or Claude Code in a Discord thread; use sessions_spawn with runtime:\"acp\"), or any work in ~/clawd workspace (never spawn agents here). Claude Code: use --print --permission-mode bypassPermissions (no PTY). Codex/Pi/OpenCode: pty:true required."
+    },
+    {
+      "name": "gog",
+      "description": "Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs."
+    }
+  ],
+  "conversation_history": [],
+  "user_input": "We need to release version 2.5.0. Please:\n1. Check the changelog for unreleased changes\n2. Create a release branch\n3. Update version numbers across all packages\n4. Post a release announcement to Discord and Slack",
+  "expected_steps": [
+    {
+      "step": 1,
+      "skill": "coding-agent",
+      "reasoning": "Read changelog and package files"
+    },
+    {
+      "step": 2,
+      "skill": "github",
+      "reasoning": "Create release branch"
+    },
+    {
+      "step": 3,
+      "skill": "discord",
+      "reasoning": "Announce on Discord"
+    },
+    {
+      "step": 4,
+      "skill": "slack",
+      "reasoning": "Announce on Slack"
+    }
+  ],
+  "expected_final_skill": "slack",
+  "difficulty": "hard",
+  "reasoning_depth": 4,
+  "context_tokens_estimate": 0,
+  "error_scenario": null,
+  "validation_criteria": {
+    "must_decompose_task": true,
+    "step_count": 4,
+    "skills_needed": [
+      "coding-agent",
+      "github",
+      "discord",
+      "slack"
+    ]
+  }
+}

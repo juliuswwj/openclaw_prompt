@@ -1,0 +1,76 @@
+{
+  "id": 78,
+  "scenario_type": "conversation_history",
+  "system_prompt": "You are OpenClaw, a locally running AI agent.\nYou have access to the following skills:\n\nSkill Name: discord\nSkill Description: Discord ops via the message tool (channel=discord).\nSkill Name: trello\nSkill Description: Manage Trello boards, lists, and cards via the Trello REST API.\nSkill Name: weather\nSkill Description: Get current weather and forecasts via wttr.in or Open-Meteo. Use when: user asks about weather, temperature, or forecasts for any location. NOT for: historical weather data, severe weather alerts, or detailed meteorological analysis. No API key needed.\n\nWhen you need to use a skill, output a JSON object with your skill call.\nFormat: {\"skill\": \"skill_name\", \"params\": {\"key\": \"value\"}}\nIf no skill is needed, output {\"reply\": \"your message\"}.\n\nImportant:\n- Analyze the conversation history to understand context\n- For complex tasks, break them down into steps\n- Handle errors gracefully by trying alternatives\n- Coordinate multiple skills when necessary",
+  "available_skills": [
+    {
+      "name": "discord",
+      "description": "Discord ops via the message tool (channel=discord)."
+    },
+    {
+      "name": "trello",
+      "description": "Manage Trello boards, lists, and cards via the Trello REST API."
+    },
+    {
+      "name": "weather",
+      "description": "Get current weather and forecasts via wttr.in or Open-Meteo. Use when: user asks about weather, temperature, or forecasts for any location. NOT for: historical weather data, severe weather alerts, or detailed meteorological analysis. No API key needed."
+    }
+  ],
+  "conversation_history": [
+    {
+      "role": "user",
+      "content": "What's the weather like tomorrow?"
+    },
+    {
+      "role": "assistant",
+      "content": "Let me check the forecast.",
+      "tool_calls": [
+        {
+          "skill": "weather",
+          "params": {
+            "location": "San Francisco",
+            "command": "forecast"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Tomorrow: Rain expected, 15C, high chance of precipitation"
+    },
+    {
+      "role": "user",
+      "content": "Should I reschedule my outdoor team meeting?"
+    },
+    {
+      "role": "assistant",
+      "content": "Based on the rain forecast, it might be better to reschedule. Let me check your calendar."
+    },
+    {
+      "role": "tool",
+      "content": "Tomorrow 2pm: 'Team outdoor meeting' - 8 attendees confirmed"
+    }
+  ],
+  "user_input": "Yes, please reschedule it and notify everyone on Slack",
+  "expected_steps": [
+    {
+      "step": 1,
+      "skill": "gog",
+      "reasoning": "Reschedule the calendar event"
+    },
+    {
+      "step": 2,
+      "skill": "slack",
+      "reasoning": "Notify attendees via Slack"
+    }
+  ],
+  "expected_final_skill": "slack",
+  "difficulty": "hard",
+  "reasoning_depth": 3,
+  "context_tokens_estimate": 0,
+  "error_scenario": null,
+  "validation_criteria": {
+    "must_use_context": true,
+    "must_chain_skills": true
+  }
+}

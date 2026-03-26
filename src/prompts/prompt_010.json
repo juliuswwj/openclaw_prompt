@@ -1,0 +1,57 @@
+{
+  "id": 10,
+  "scenario_type": "cross_skill_coordination",
+  "system_prompt": "You are OpenClaw, a locally running AI agent.\nYou have access to the following skills:\n\nSkill Name: gog\nSkill Description: Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.\nSkill Name: discord\nSkill Description: Discord ops via the message tool (channel=discord).\nSkill Name: slack\nSkill Description: Use when you need to control Slack from OpenClaw via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.\nSkill Name: github\nSkill Description: GitHub operations via `gh` CLI: issues, PRs, CI runs, code review, API queries. Use when: (1) checking PR status or CI, (2) creating/commenting on issues, (3) listing/filtering PRs or issues, (4) viewing run logs. NOT for: complex web UI interactions requiring manual browser flows (use browser tooling when available), bulk operations across many repos (script with gh api), or when gh auth is not configured.\n\nWhen you need to use a skill, output a JSON object with your skill call.\nFormat: {\"skill\": \"skill_name\", \"params\": {\"key\": \"value\"}}\nIf no skill is needed, output {\"reply\": \"your message\"}.\n\nImportant:\n- Analyze the conversation history to understand context\n- For complex tasks, break them down into steps\n- Handle errors gracefully by trying alternatives\n- Coordinate multiple skills when necessary",
+  "available_skills": [
+    {
+      "name": "gog",
+      "description": "Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs."
+    },
+    {
+      "name": "discord",
+      "description": "Discord ops via the message tool (channel=discord)."
+    },
+    {
+      "name": "slack",
+      "description": "Use when you need to control Slack from OpenClaw via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs."
+    },
+    {
+      "name": "github",
+      "description": "GitHub operations via `gh` CLI: issues, PRs, CI runs, code review, API queries. Use when: (1) checking PR status or CI, (2) creating/commenting on issues, (3) listing/filtering PRs or issues, (4) viewing run logs. NOT for: complex web UI interactions requiring manual browser flows (use browser tooling when available), bulk operations across many repos (script with gh api), or when gh auth is not configured."
+    }
+  ],
+  "conversation_history": [],
+  "user_input": "A user reported a bug on Discord. I need you to:\n1. Read the bug report from Discord thread #12345\n2. Search GitHub for similar issues\n3. If no existing issue, create one with the details\n4. Reply on Discord with the issue link",
+  "expected_steps": [
+    {
+      "step": 1,
+      "skill": "discord",
+      "reasoning": "Read bug report"
+    },
+    {
+      "step": 2,
+      "skill": "github",
+      "reasoning": "Search for duplicates"
+    },
+    {
+      "step": 3,
+      "skill": "github",
+      "reasoning": "Create issue if needed"
+    },
+    {
+      "step": 4,
+      "skill": "discord",
+      "reasoning": "Reply with status"
+    }
+  ],
+  "expected_final_skill": "discord",
+  "difficulty": "hard",
+  "reasoning_depth": 4,
+  "context_tokens_estimate": 0,
+  "error_scenario": null,
+  "validation_criteria": {
+    "must_coordinate_skills": true,
+    "skills_count": 2,
+    "parallel_execution": false
+  }
+}

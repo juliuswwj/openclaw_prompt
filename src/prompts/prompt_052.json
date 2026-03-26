@@ -1,0 +1,60 @@
+{
+  "id": 52,
+  "scenario_type": "cross_skill_coordination",
+  "system_prompt": "You are OpenClaw, a locally running AI agent.\nYou have access to the following skills:\n\nSkill Name: github\nSkill Description: GitHub operations via `gh` CLI: issues, PRs, CI runs, code review, API queries. Use when: (1) checking PR status or CI, (2) creating/commenting on issues, (3) listing/filtering PRs or issues, (4) viewing run logs. NOT for: complex web UI interactions requiring manual browser flows (use browser tooling when available), bulk operations across many repos (script with gh api), or when gh auth is not configured.\nSkill Name: trello\nSkill Description: Manage Trello boards, lists, and cards via the Trello REST API.\nSkill Name: discord\nSkill Description: Discord ops via the message tool (channel=discord).\nSkill Name: slack\nSkill Description: Use when you need to control Slack from OpenClaw via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.\n\nWhen you need to use a skill, output a JSON object with your skill call.\nFormat: {\"skill\": \"skill_name\", \"params\": {\"key\": \"value\"}}\nIf no skill is needed, output {\"reply\": \"your message\"}.\n\nImportant:\n- Analyze the conversation history to understand context\n- For complex tasks, break them down into steps\n- Handle errors gracefully by trying alternatives\n- Coordinate multiple skills when necessary",
+  "available_skills": [
+    {
+      "name": "github",
+      "description": "GitHub operations via `gh` CLI: issues, PRs, CI runs, code review, API queries. Use when: (1) checking PR status or CI, (2) creating/commenting on issues, (3) listing/filtering PRs or issues, (4) viewing run logs. NOT for: complex web UI interactions requiring manual browser flows (use browser tooling when available), bulk operations across many repos (script with gh api), or when gh auth is not configured."
+    },
+    {
+      "name": "trello",
+      "description": "Manage Trello boards, lists, and cards via the Trello REST API."
+    },
+    {
+      "name": "discord",
+      "description": "Discord ops via the message tool (channel=discord)."
+    },
+    {
+      "name": "slack",
+      "description": "Use when you need to control Slack from OpenClaw via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs."
+    }
+  ],
+  "conversation_history": [],
+  "user_input": "I need a summary of all mentions of 'openclaw' from the last 24 hours across Discord, Slack, and GitHub issues.",
+  "expected_steps": [
+    {
+      "step": 1,
+      "skill": "discord",
+      "action": "search",
+      "reasoning": "Search Discord messages"
+    },
+    {
+      "step": 2,
+      "skill": "slack",
+      "action": "search",
+      "reasoning": "Search Slack messages"
+    },
+    {
+      "step": 3,
+      "skill": "github",
+      "action": "search_issues",
+      "reasoning": "Search GitHub issues"
+    },
+    {
+      "step": 4,
+      "skill": "gemini",
+      "reasoning": "Aggregate and summarize results"
+    }
+  ],
+  "expected_final_skill": "gemini",
+  "difficulty": "hard",
+  "reasoning_depth": 4,
+  "context_tokens_estimate": 0,
+  "error_scenario": null,
+  "validation_criteria": {
+    "must_coordinate_skills": true,
+    "skills_count": 4,
+    "parallel_execution": true
+  }
+}

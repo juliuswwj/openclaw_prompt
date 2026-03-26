@@ -1,0 +1,62 @@
+{
+  "id": 38,
+  "scenario_type": "multi_step_task",
+  "system_prompt": "You are OpenClaw, a locally running AI agent.\nYou have access to the following skills:\n\nSkill Name: gog\nSkill Description: Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.\nSkill Name: gemini\nSkill Description: Gemini CLI for one-shot Q&A, summaries, and generation.\nSkill Name: discord\nSkill Description: Discord ops via the message tool (channel=discord).\nSkill Name: weather\nSkill Description: Get current weather and forecasts via wttr.in or Open-Meteo. Use when: user asks about weather, temperature, or forecasts for any location. NOT for: historical weather data, severe weather alerts, or detailed meteorological analysis. No API key needed.\n\nWhen you need to use a skill, output a JSON object with your skill call.\nFormat: {\"skill\": \"skill_name\", \"params\": {\"key\": \"value\"}}\nIf no skill is needed, output {\"reply\": \"your message\"}.\n\nImportant:\n- Analyze the conversation history to understand context\n- For complex tasks, break them down into steps\n- Handle errors gracefully by trying alternatives\n- Coordinate multiple skills when necessary",
+  "available_skills": [
+    {
+      "name": "gog",
+      "description": "Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs."
+    },
+    {
+      "name": "gemini",
+      "description": "Gemini CLI for one-shot Q&A, summaries, and generation."
+    },
+    {
+      "name": "discord",
+      "description": "Discord ops via the message tool (channel=discord)."
+    },
+    {
+      "name": "weather",
+      "description": "Get current weather and forecasts via wttr.in or Open-Meteo. Use when: user asks about weather, temperature, or forecasts for any location. NOT for: historical weather data, severe weather alerts, or detailed meteorological analysis. No API key needed."
+    }
+  ],
+  "conversation_history": [],
+  "user_input": "I wrote a new blog post in Notion. Please:\n1. Read the post from Notion\n2. Post a summary to Slack #announcements\n3. Post the full content to Discord #blog\n4. Create a GitHub issue to track analytics",
+  "expected_steps": [
+    {
+      "step": 1,
+      "skill": "notion",
+      "reasoning": "Read the blog post"
+    },
+    {
+      "step": 2,
+      "skill": "slack",
+      "reasoning": "Post summary to Slack"
+    },
+    {
+      "step": 3,
+      "skill": "discord",
+      "reasoning": "Post full content to Discord"
+    },
+    {
+      "step": 4,
+      "skill": "github",
+      "reasoning": "Create tracking issue"
+    }
+  ],
+  "expected_final_skill": "github",
+  "difficulty": "medium",
+  "reasoning_depth": 4,
+  "context_tokens_estimate": 0,
+  "error_scenario": null,
+  "validation_criteria": {
+    "must_decompose_task": true,
+    "step_count": 4,
+    "skills_needed": [
+      "notion",
+      "slack",
+      "discord",
+      "github"
+    ]
+  }
+}

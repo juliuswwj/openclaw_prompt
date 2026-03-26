@@ -1,0 +1,62 @@
+{
+  "id": 46,
+  "scenario_type": "multi_step_task",
+  "system_prompt": "You are OpenClaw, a locally running AI agent.\nYou have access to the following skills:\n\nSkill Name: gemini\nSkill Description: Gemini CLI for one-shot Q&A, summaries, and generation.\nSkill Name: github\nSkill Description: GitHub operations via `gh` CLI: issues, PRs, CI runs, code review, API queries. Use when: (1) checking PR status or CI, (2) creating/commenting on issues, (3) listing/filtering PRs or issues, (4) viewing run logs. NOT for: complex web UI interactions requiring manual browser flows (use browser tooling when available), bulk operations across many repos (script with gh api), or when gh auth is not configured.\nSkill Name: gog\nSkill Description: Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.\nSkill Name: obsidian\nSkill Description: Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli.\n\nWhen you need to use a skill, output a JSON object with your skill call.\nFormat: {\"skill\": \"skill_name\", \"params\": {\"key\": \"value\"}}\nIf no skill is needed, output {\"reply\": \"your message\"}.\n\nImportant:\n- Analyze the conversation history to understand context\n- For complex tasks, break them down into steps\n- Handle errors gracefully by trying alternatives\n- Coordinate multiple skills when necessary",
+  "available_skills": [
+    {
+      "name": "gemini",
+      "description": "Gemini CLI for one-shot Q&A, summaries, and generation."
+    },
+    {
+      "name": "github",
+      "description": "GitHub operations via `gh` CLI: issues, PRs, CI runs, code review, API queries. Use when: (1) checking PR status or CI, (2) creating/commenting on issues, (3) listing/filtering PRs or issues, (4) viewing run logs. NOT for: complex web UI interactions requiring manual browser flows (use browser tooling when available), bulk operations across many repos (script with gh api), or when gh auth is not configured."
+    },
+    {
+      "name": "gog",
+      "description": "Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs."
+    },
+    {
+      "name": "obsidian",
+      "description": "Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli."
+    }
+  ],
+  "conversation_history": [],
+  "user_input": "We need to release version 2.5.0. Please:\n1. Check the changelog for unreleased changes\n2. Create a release branch\n3. Update version numbers across all packages\n4. Post a release announcement to Discord and Slack",
+  "expected_steps": [
+    {
+      "step": 1,
+      "skill": "coding-agent",
+      "reasoning": "Read changelog and package files"
+    },
+    {
+      "step": 2,
+      "skill": "github",
+      "reasoning": "Create release branch"
+    },
+    {
+      "step": 3,
+      "skill": "discord",
+      "reasoning": "Announce on Discord"
+    },
+    {
+      "step": 4,
+      "skill": "slack",
+      "reasoning": "Announce on Slack"
+    }
+  ],
+  "expected_final_skill": "slack",
+  "difficulty": "hard",
+  "reasoning_depth": 4,
+  "context_tokens_estimate": 0,
+  "error_scenario": null,
+  "validation_criteria": {
+    "must_decompose_task": true,
+    "step_count": 4,
+    "skills_needed": [
+      "coding-agent",
+      "github",
+      "discord",
+      "slack"
+    ]
+  }
+}

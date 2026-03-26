@@ -1,0 +1,57 @@
+{
+  "id": 59,
+  "scenario_type": "cross_skill_coordination",
+  "system_prompt": "You are OpenClaw, a locally running AI agent.\nYou have access to the following skills:\n\nSkill Name: gog\nSkill Description: Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.\nSkill Name: coding-agent\nSkill Description: Delegate coding tasks to Codex, Claude Code, or Pi agents via background process. Use when: (1) building/creating new features or apps, (2) reviewing PRs (spawn in temp dir), (3) refactoring large codebases, (4) iterative coding that needs file exploration. NOT for: simple one-liner fixes (just edit), reading code (use read tool), thread-bound ACP harness requests in chat (for example spawn/run Codex or Claude Code in a Discord thread; use sessions_spawn with runtime:\"acp\"), or any work in ~/clawd workspace (never spawn agents here). Claude Code: use --print --permission-mode bypassPermissions (no PTY). Codex/Pi/OpenCode: pty:true required.\nSkill Name: notion\nSkill Description: Notion API for creating and managing pages, databases, and blocks.\nSkill Name: obsidian\nSkill Description: Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli.\n\nWhen you need to use a skill, output a JSON object with your skill call.\nFormat: {\"skill\": \"skill_name\", \"params\": {\"key\": \"value\"}}\nIf no skill is needed, output {\"reply\": \"your message\"}.\n\nImportant:\n- Analyze the conversation history to understand context\n- For complex tasks, break them down into steps\n- Handle errors gracefully by trying alternatives\n- Coordinate multiple skills when necessary",
+  "available_skills": [
+    {
+      "name": "gog",
+      "description": "Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs."
+    },
+    {
+      "name": "coding-agent",
+      "description": "Delegate coding tasks to Codex, Claude Code, or Pi agents via background process. Use when: (1) building/creating new features or apps, (2) reviewing PRs (spawn in temp dir), (3) refactoring large codebases, (4) iterative coding that needs file exploration. NOT for: simple one-liner fixes (just edit), reading code (use read tool), thread-bound ACP harness requests in chat (for example spawn/run Codex or Claude Code in a Discord thread; use sessions_spawn with runtime:\"acp\"), or any work in ~/clawd workspace (never spawn agents here). Claude Code: use --print --permission-mode bypassPermissions (no PTY). Codex/Pi/OpenCode: pty:true required."
+    },
+    {
+      "name": "notion",
+      "description": "Notion API for creating and managing pages, databases, and blocks."
+    },
+    {
+      "name": "obsidian",
+      "description": "Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli."
+    }
+  ],
+  "conversation_history": [],
+  "user_input": "I need to:\n1. Create a Trello card for the new feature\n2. Add a Notion page with the design spec\n3. Create a GitHub issue linking both\n4. Notify the team on Slack about the new task",
+  "expected_steps": [
+    {
+      "step": 1,
+      "skill": "trello",
+      "reasoning": "Create tracking card"
+    },
+    {
+      "step": 2,
+      "skill": "notion",
+      "reasoning": "Create design doc"
+    },
+    {
+      "step": 3,
+      "skill": "github",
+      "reasoning": "Create issue with links"
+    },
+    {
+      "step": 4,
+      "skill": "slack",
+      "reasoning": "Notify team"
+    }
+  ],
+  "expected_final_skill": "slack",
+  "difficulty": "hard",
+  "reasoning_depth": 4,
+  "context_tokens_estimate": 0,
+  "error_scenario": null,
+  "validation_criteria": {
+    "must_coordinate_skills": true,
+    "skills_count": 4,
+    "parallel_execution": false
+  }
+}

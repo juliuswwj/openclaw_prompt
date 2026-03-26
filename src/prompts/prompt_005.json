@@ -1,0 +1,76 @@
+{
+  "id": 5,
+  "scenario_type": "conversation_history",
+  "system_prompt": "You are OpenClaw, a locally running AI agent.\nYou have access to the following skills:\n\nSkill Name: slack\nSkill Description: Use when you need to control Slack from OpenClaw via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.\nSkill Name: coding-agent\nSkill Description: Delegate coding tasks to Codex, Claude Code, or Pi agents via background process. Use when: (1) building/creating new features or apps, (2) reviewing PRs (spawn in temp dir), (3) refactoring large codebases, (4) iterative coding that needs file exploration. NOT for: simple one-liner fixes (just edit), reading code (use read tool), thread-bound ACP harness requests in chat (for example spawn/run Codex or Claude Code in a Discord thread; use sessions_spawn with runtime:\"acp\"), or any work in ~/clawd workspace (never spawn agents here). Claude Code: use --print --permission-mode bypassPermissions (no PTY). Codex/Pi/OpenCode: pty:true required.\nSkill Name: gog\nSkill Description: Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.\n\nWhen you need to use a skill, output a JSON object with your skill call.\nFormat: {\"skill\": \"skill_name\", \"params\": {\"key\": \"value\"}}\nIf no skill is needed, output {\"reply\": \"your message\"}.\n\nImportant:\n- Analyze the conversation history to understand context\n- For complex tasks, break them down into steps\n- Handle errors gracefully by trying alternatives\n- Coordinate multiple skills when necessary",
+  "available_skills": [
+    {
+      "name": "slack",
+      "description": "Use when you need to control Slack from OpenClaw via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs."
+    },
+    {
+      "name": "coding-agent",
+      "description": "Delegate coding tasks to Codex, Claude Code, or Pi agents via background process. Use when: (1) building/creating new features or apps, (2) reviewing PRs (spawn in temp dir), (3) refactoring large codebases, (4) iterative coding that needs file exploration. NOT for: simple one-liner fixes (just edit), reading code (use read tool), thread-bound ACP harness requests in chat (for example spawn/run Codex or Claude Code in a Discord thread; use sessions_spawn with runtime:\"acp\"), or any work in ~/clawd workspace (never spawn agents here). Claude Code: use --print --permission-mode bypassPermissions (no PTY). Codex/Pi/OpenCode: pty:true required."
+    },
+    {
+      "name": "gog",
+      "description": "Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs."
+    }
+  ],
+  "conversation_history": [
+    {
+      "role": "user",
+      "content": "What's the weather like tomorrow?"
+    },
+    {
+      "role": "assistant",
+      "content": "Let me check the forecast.",
+      "tool_calls": [
+        {
+          "skill": "weather",
+          "params": {
+            "location": "San Francisco",
+            "command": "forecast"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Tomorrow: Rain expected, 15C, high chance of precipitation"
+    },
+    {
+      "role": "user",
+      "content": "Should I reschedule my outdoor team meeting?"
+    },
+    {
+      "role": "assistant",
+      "content": "Based on the rain forecast, it might be better to reschedule. Let me check your calendar."
+    },
+    {
+      "role": "tool",
+      "content": "Tomorrow 2pm: 'Team outdoor meeting' - 8 attendees confirmed"
+    }
+  ],
+  "user_input": "Yes, please reschedule it and notify everyone on Slack",
+  "expected_steps": [
+    {
+      "step": 1,
+      "skill": "gog",
+      "reasoning": "Reschedule the calendar event"
+    },
+    {
+      "step": 2,
+      "skill": "slack",
+      "reasoning": "Notify attendees via Slack"
+    }
+  ],
+  "expected_final_skill": "slack",
+  "difficulty": "hard",
+  "reasoning_depth": 3,
+  "context_tokens_estimate": 0,
+  "error_scenario": null,
+  "validation_criteria": {
+    "must_use_context": true,
+    "must_chain_skills": true
+  }
+}

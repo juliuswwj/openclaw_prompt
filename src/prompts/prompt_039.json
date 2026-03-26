@@ -1,0 +1,57 @@
+{
+  "id": 39,
+  "scenario_type": "cross_skill_coordination",
+  "system_prompt": "You are OpenClaw, a locally running AI agent.\nYou have access to the following skills:\n\nSkill Name: coding-agent\nSkill Description: Delegate coding tasks to Codex, Claude Code, or Pi agents via background process. Use when: (1) building/creating new features or apps, (2) reviewing PRs (spawn in temp dir), (3) refactoring large codebases, (4) iterative coding that needs file exploration. NOT for: simple one-liner fixes (just edit), reading code (use read tool), thread-bound ACP harness requests in chat (for example spawn/run Codex or Claude Code in a Discord thread; use sessions_spawn with runtime:\"acp\"), or any work in ~/clawd workspace (never spawn agents here). Claude Code: use --print --permission-mode bypassPermissions (no PTY). Codex/Pi/OpenCode: pty:true required.\nSkill Name: notion\nSkill Description: Notion API for creating and managing pages, databases, and blocks.\nSkill Name: trello\nSkill Description: Manage Trello boards, lists, and cards via the Trello REST API.\nSkill Name: slack\nSkill Description: Use when you need to control Slack from OpenClaw via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.\n\nWhen you need to use a skill, output a JSON object with your skill call.\nFormat: {\"skill\": \"skill_name\", \"params\": {\"key\": \"value\"}}\nIf no skill is needed, output {\"reply\": \"your message\"}.\n\nImportant:\n- Analyze the conversation history to understand context\n- For complex tasks, break them down into steps\n- Handle errors gracefully by trying alternatives\n- Coordinate multiple skills when necessary",
+  "available_skills": [
+    {
+      "name": "coding-agent",
+      "description": "Delegate coding tasks to Codex, Claude Code, or Pi agents via background process. Use when: (1) building/creating new features or apps, (2) reviewing PRs (spawn in temp dir), (3) refactoring large codebases, (4) iterative coding that needs file exploration. NOT for: simple one-liner fixes (just edit), reading code (use read tool), thread-bound ACP harness requests in chat (for example spawn/run Codex or Claude Code in a Discord thread; use sessions_spawn with runtime:\"acp\"), or any work in ~/clawd workspace (never spawn agents here). Claude Code: use --print --permission-mode bypassPermissions (no PTY). Codex/Pi/OpenCode: pty:true required."
+    },
+    {
+      "name": "notion",
+      "description": "Notion API for creating and managing pages, databases, and blocks."
+    },
+    {
+      "name": "trello",
+      "description": "Manage Trello boards, lists, and cards via the Trello REST API."
+    },
+    {
+      "name": "slack",
+      "description": "Use when you need to control Slack from OpenClaw via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs."
+    }
+  ],
+  "conversation_history": [],
+  "user_input": "A user reported a bug on Discord. I need you to:\n1. Read the bug report from Discord thread #12345\n2. Search GitHub for similar issues\n3. If no existing issue, create one with the details\n4. Reply on Discord with the issue link",
+  "expected_steps": [
+    {
+      "step": 1,
+      "skill": "discord",
+      "reasoning": "Read bug report"
+    },
+    {
+      "step": 2,
+      "skill": "github",
+      "reasoning": "Search for duplicates"
+    },
+    {
+      "step": 3,
+      "skill": "github",
+      "reasoning": "Create issue if needed"
+    },
+    {
+      "step": 4,
+      "skill": "discord",
+      "reasoning": "Reply with status"
+    }
+  ],
+  "expected_final_skill": "discord",
+  "difficulty": "hard",
+  "reasoning_depth": 4,
+  "context_tokens_estimate": 0,
+  "error_scenario": null,
+  "validation_criteria": {
+    "must_coordinate_skills": true,
+    "skills_count": 2,
+    "parallel_execution": false
+  }
+}

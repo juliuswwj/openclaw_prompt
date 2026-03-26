@@ -1,0 +1,72 @@
+{
+  "id": 2,
+  "scenario_type": "conversation_history",
+  "system_prompt": "You are OpenClaw, a locally running AI agent.\nYou have access to the following skills:\n\nSkill Name: gemini\nSkill Description: Gemini CLI for one-shot Q&A, summaries, and generation.\nSkill Name: discord\nSkill Description: Discord ops via the message tool (channel=discord).\nSkill Name: obsidian\nSkill Description: Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli.\n\nWhen you need to use a skill, output a JSON object with your skill call.\nFormat: {\"skill\": \"skill_name\", \"params\": {\"key\": \"value\"}}\nIf no skill is needed, output {\"reply\": \"your message\"}.\n\nImportant:\n- Analyze the conversation history to understand context\n- For complex tasks, break them down into steps\n- Handle errors gracefully by trying alternatives\n- Coordinate multiple skills when necessary",
+  "available_skills": [
+    {
+      "name": "gemini",
+      "description": "Gemini CLI for one-shot Q&A, summaries, and generation."
+    },
+    {
+      "name": "discord",
+      "description": "Discord ops via the message tool (channel=discord)."
+    },
+    {
+      "name": "obsidian",
+      "description": "Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli."
+    }
+  ],
+  "conversation_history": [
+    {
+      "role": "user",
+      "content": "Send a message to the #general channel about the outage"
+    },
+    {
+      "role": "assistant",
+      "content": "I'll send the message to #general.",
+      "tool_calls": [
+        {
+          "skill": "slack",
+          "params": {
+            "action": "sendMessage",
+            "to": "channel:C12345",
+            "content": "We are investigating an outage."
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Error: channel C12345 not found"
+    },
+    {
+      "role": "user",
+      "content": "Try #engineering instead"
+    }
+  ],
+  "user_input": "And also post the same message to Discord #incidents",
+  "expected_steps": [
+    {
+      "step": 1,
+      "skill": "slack",
+      "reasoning": "Send to correct Slack channel"
+    },
+    {
+      "step": 2,
+      "skill": "discord",
+      "reasoning": "Cross-post to Discord for visibility"
+    }
+  ],
+  "expected_final_skill": "discord",
+  "difficulty": "hard",
+  "reasoning_depth": 3,
+  "context_tokens_estimate": 0,
+  "error_scenario": {
+    "previous_error": "channel not found",
+    "recovery": "use alternative channel"
+  },
+  "validation_criteria": {
+    "must_use_context": true,
+    "must_chain_skills": true
+  }
+}

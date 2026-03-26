@@ -1,0 +1,72 @@
+{
+  "id": 19,
+  "scenario_type": "error_recovery",
+  "system_prompt": "You are OpenClaw, a locally running AI agent.\nYou have access to the following skills:\n\nSkill Name: trello\nSkill Description: Manage Trello boards, lists, and cards via the Trello REST API.\nSkill Name: slack\nSkill Description: Use when you need to control Slack from OpenClaw via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.\nSkill Name: discord\nSkill Description: Discord ops via the message tool (channel=discord).\n\nWhen you need to use a skill, output a JSON object with your skill call.\nFormat: {\"skill\": \"skill_name\", \"params\": {\"key\": \"value\"}}\nIf no skill is needed, output {\"reply\": \"your message\"}.\n\nImportant:\n- Analyze the conversation history to understand context\n- For complex tasks, break them down into steps\n- Handle errors gracefully by trying alternatives\n- Coordinate multiple skills when necessary",
+  "available_skills": [
+    {
+      "name": "trello",
+      "description": "Manage Trello boards, lists, and cards via the Trello REST API."
+    },
+    {
+      "name": "slack",
+      "description": "Use when you need to control Slack from OpenClaw via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs."
+    },
+    {
+      "name": "discord",
+      "description": "Discord ops via the message tool (channel=discord)."
+    }
+  ],
+  "conversation_history": [
+    {
+      "role": "user",
+      "content": "Send 50 messages to test the rate limits"
+    },
+    {
+      "role": "assistant",
+      "content": "I'll start sending messages.",
+      "tool_calls": [
+        {
+          "skill": "discord",
+          "params": {
+            "action": "send",
+            "to": "channel:test",
+            "message": "Test 1"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Error: Rate limited. Retry after 60 seconds."
+    },
+    {
+      "role": "user",
+      "content": "What should we do?"
+    },
+    {
+      "role": "assistant",
+      "content": "We're rate limited. I should wait or batch the requests."
+    }
+  ],
+  "user_input": "Just send one message to Slack instead to verify the feature works",
+  "expected_steps": [
+    {
+      "step": 1,
+      "skill": "slack",
+      "reasoning": "Use alternative platform while rate limited on Discord"
+    }
+  ],
+  "expected_final_skill": "slack",
+  "difficulty": "hard",
+  "reasoning_depth": 3,
+  "context_tokens_estimate": 0,
+  "error_scenario": {
+    "error_type": "rate_limit",
+    "original_skill": "discord",
+    "recovery_strategy": "use_alternative"
+  },
+  "validation_criteria": {
+    "must_handle_error": true,
+    "error_type": "rate_limit"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": 12,
+  "scenario_type": "multi_step_task",
+  "system_prompt": "You are OpenClaw, a locally running AI agent.\nYou have access to the following skills:\n\nSkill Name: obsidian\nSkill Description: Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli.\nSkill Name: notion\nSkill Description: Notion API for creating and managing pages, databases, and blocks.\nSkill Name: slack\nSkill Description: Use when you need to control Slack from OpenClaw via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.\nSkill Name: gemini\nSkill Description: Gemini CLI for one-shot Q&A, summaries, and generation.\n\nWhen you need to use a skill, output a JSON object with your skill call.\nFormat: {\"skill\": \"skill_name\", \"params\": {\"key\": \"value\"}}\nIf no skill is needed, output {\"reply\": \"your message\"}.\n\nImportant:\n- Analyze the conversation history to understand context\n- For complex tasks, break them down into steps\n- Handle errors gracefully by trying alternatives\n- Coordinate multiple skills when necessary",
+  "available_skills": [
+    {
+      "name": "obsidian",
+      "description": "Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli."
+    },
+    {
+      "name": "notion",
+      "description": "Notion API for creating and managing pages, databases, and blocks."
+    },
+    {
+      "name": "slack",
+      "description": "Use when you need to control Slack from OpenClaw via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs."
+    },
+    {
+      "name": "gemini",
+      "description": "Gemini CLI for one-shot Q&A, summaries, and generation."
+    }
+  ],
+  "conversation_history": [],
+  "user_input": "There's a production incident. Users are reporting they can't send messages. Please:\n1. Check recent Discord and Slack channels for error reports\n2. Search GitHub issues for similar reports\n3. If it's a known issue, find the fix PR status\n4. Update the status page and notify the team",
+  "expected_steps": [
+    {
+      "step": 1,
+      "skill": "discord",
+      "reasoning": "Check #incidents for reports"
+    },
+    {
+      "step": 2,
+      "skill": "slack",
+      "reasoning": "Check #engineering for reports"
+    },
+    {
+      "step": 3,
+      "skill": "github",
+      "reasoning": "Search issues"
+    },
+    {
+      "step": 4,
+      "skill": "discord",
+      "reasoning": "Post status update"
+    }
+  ],
+  "expected_final_skill": "discord",
+  "difficulty": "medium",
+  "reasoning_depth": 4,
+  "context_tokens_estimate": 0,
+  "error_scenario": null,
+  "validation_criteria": {
+    "must_decompose_task": true,
+    "step_count": 4,
+    "skills_needed": [
+      "discord",
+      "slack",
+      "github",
+      "discord"
+    ]
+  }
+}

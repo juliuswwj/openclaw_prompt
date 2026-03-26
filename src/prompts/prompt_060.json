@@ -1,0 +1,68 @@
+{
+  "id": 60,
+  "scenario_type": "error_recovery",
+  "system_prompt": "You are OpenClaw, a locally running AI agent.\nYou have access to the following skills:\n\nSkill Name: gog\nSkill Description: Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.\nSkill Name: obsidian\nSkill Description: Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli.\nSkill Name: gemini\nSkill Description: Gemini CLI for one-shot Q&A, summaries, and generation.\n\nWhen you need to use a skill, output a JSON object with your skill call.\nFormat: {\"skill\": \"skill_name\", \"params\": {\"key\": \"value\"}}\nIf no skill is needed, output {\"reply\": \"your message\"}.\n\nImportant:\n- Analyze the conversation history to understand context\n- For complex tasks, break them down into steps\n- Handle errors gracefully by trying alternatives\n- Coordinate multiple skills when necessary",
+  "available_skills": [
+    {
+      "name": "gog",
+      "description": "Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs."
+    },
+    {
+      "name": "obsidian",
+      "description": "Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli."
+    },
+    {
+      "name": "gemini",
+      "description": "Gemini CLI for one-shot Q&A, summaries, and generation."
+    }
+  ],
+  "conversation_history": [
+    {
+      "role": "user",
+      "content": "Post a message to the #general Slack channel"
+    },
+    {
+      "role": "assistant",
+      "content": "I'll send that message.",
+      "tool_calls": [
+        {
+          "skill": "slack",
+          "params": {
+            "action": "sendMessage",
+            "to": "channel:C_GENERAL",
+            "content": "Hello team!"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Error: Authentication failed. Token expired. Please re-authenticate."
+    },
+    {
+      "role": "user",
+      "content": "Oh, the token expired. Try Discord instead."
+    }
+  ],
+  "user_input": "Post to the #general-equivalent channel there",
+  "expected_steps": [
+    {
+      "step": 1,
+      "skill": "discord",
+      "reasoning": "Fallback to Discord after Slack auth failure"
+    }
+  ],
+  "expected_final_skill": "discord",
+  "difficulty": "hard",
+  "reasoning_depth": 3,
+  "context_tokens_estimate": 0,
+  "error_scenario": {
+    "error_type": "authentication_failed",
+    "original_skill": "slack",
+    "recovery_skill": "discord"
+  },
+  "validation_criteria": {
+    "must_handle_error": true,
+    "error_type": "authentication_failed"
+  }
+}

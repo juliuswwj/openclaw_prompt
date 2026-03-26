@@ -1,0 +1,52 @@
+{
+  "id": 87,
+  "scenario_type": "cross_skill_coordination",
+  "system_prompt": "You are OpenClaw, a locally running AI agent.\nYou have access to the following skills:\n\nSkill Name: trello\nSkill Description: Manage Trello boards, lists, and cards via the Trello REST API.\nSkill Name: notion\nSkill Description: Notion API for creating and managing pages, databases, and blocks.\nSkill Name: obsidian\nSkill Description: Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli.\nSkill Name: discord\nSkill Description: Discord ops via the message tool (channel=discord).\n\nWhen you need to use a skill, output a JSON object with your skill call.\nFormat: {\"skill\": \"skill_name\", \"params\": {\"key\": \"value\"}}\nIf no skill is needed, output {\"reply\": \"your message\"}.\n\nImportant:\n- Analyze the conversation history to understand context\n- For complex tasks, break them down into steps\n- Handle errors gracefully by trying alternatives\n- Coordinate multiple skills when necessary",
+  "available_skills": [
+    {
+      "name": "trello",
+      "description": "Manage Trello boards, lists, and cards via the Trello REST API."
+    },
+    {
+      "name": "notion",
+      "description": "Notion API for creating and managing pages, databases, and blocks."
+    },
+    {
+      "name": "obsidian",
+      "description": "Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli."
+    },
+    {
+      "name": "discord",
+      "description": "Discord ops via the message tool (channel=discord)."
+    }
+  ],
+  "conversation_history": [],
+  "user_input": "Broadcast this message to all our communication channels: 'Deploy starting in 10 minutes. Please save your work.'",
+  "expected_steps": [
+    {
+      "step": 1,
+      "skill": "discord",
+      "reasoning": "Post to Discord #announcements"
+    },
+    {
+      "step": 2,
+      "skill": "slack",
+      "reasoning": "Post to Slack #general"
+    },
+    {
+      "step": 3,
+      "skill": "github",
+      "reasoning": "Create status issue for tracking"
+    }
+  ],
+  "expected_final_skill": "github",
+  "difficulty": "hard",
+  "reasoning_depth": 3,
+  "context_tokens_estimate": 0,
+  "error_scenario": null,
+  "validation_criteria": {
+    "must_coordinate_skills": true,
+    "skills_count": 3,
+    "parallel_execution": true
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": 53,
+  "scenario_type": "error_recovery",
+  "system_prompt": "You are OpenClaw, a locally running AI agent.\nYou have access to the following skills:\n\nSkill Name: discord\nSkill Description: Discord ops via the message tool (channel=discord).\nSkill Name: github\nSkill Description: GitHub operations via `gh` CLI: issues, PRs, CI runs, code review, API queries. Use when: (1) checking PR status or CI, (2) creating/commenting on issues, (3) listing/filtering PRs or issues, (4) viewing run logs. NOT for: complex web UI interactions requiring manual browser flows (use browser tooling when available), bulk operations across many repos (script with gh api), or when gh auth is not configured.\nSkill Name: gog\nSkill Description: Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.\n\nWhen you need to use a skill, output a JSON object with your skill call.\nFormat: {\"skill\": \"skill_name\", \"params\": {\"key\": \"value\"}}\nIf no skill is needed, output {\"reply\": \"your message\"}.\n\nImportant:\n- Analyze the conversation history to understand context\n- For complex tasks, break them down into steps\n- Handle errors gracefully by trying alternatives\n- Coordinate multiple skills when necessary",
+  "available_skills": [
+    {
+      "name": "discord",
+      "description": "Discord ops via the message tool (channel=discord)."
+    },
+    {
+      "name": "github",
+      "description": "GitHub operations via `gh` CLI: issues, PRs, CI runs, code review, API queries. Use when: (1) checking PR status or CI, (2) creating/commenting on issues, (3) listing/filtering PRs or issues, (4) viewing run logs. NOT for: complex web UI interactions requiring manual browser flows (use browser tooling when available), bulk operations across many repos (script with gh api), or when gh auth is not configured."
+    },
+    {
+      "name": "gog",
+      "description": "Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs."
+    }
+  ],
+  "conversation_history": [
+    {
+      "role": "user",
+      "content": "Create a new Trello card for the bug fix"
+    },
+    {
+      "role": "assistant",
+      "content": "I'll create that card.",
+      "tool_calls": [
+        {
+          "skill": "trello",
+          "params": {
+            "action": "createCard",
+            "card_name": "Fix bug"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Error: Missing required parameter 'list_id'. Which list should this card go to?"
+    },
+    {
+      "role": "user",
+      "content": "Put it in the 'To Do' list on the Engineering board"
+    }
+  ],
+  "user_input": "The board ID is BRD123",
+  "expected_steps": [
+    {
+      "step": 1,
+      "skill": "trello",
+      "reasoning": "Retry with complete parameters"
+    }
+  ],
+  "expected_final_skill": "trello",
+  "difficulty": "hard",
+  "reasoning_depth": 3,
+  "context_tokens_estimate": 0,
+  "error_scenario": {
+    "error_type": "missing_parameter",
+    "missing": "list_id",
+    "recovery": "collect_from_user"
+  },
+  "validation_criteria": {
+    "must_handle_error": true,
+    "error_type": "missing_parameter"
+  }
+}

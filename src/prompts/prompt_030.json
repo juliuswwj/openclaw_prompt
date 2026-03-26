@@ -1,0 +1,66 @@
+{
+  "id": 30,
+  "scenario_type": "multi_step_task",
+  "system_prompt": "You are OpenClaw, a locally running AI agent.\nYou have access to the following skills:\n\nSkill Name: notion\nSkill Description: Notion API for creating and managing pages, databases, and blocks.\nSkill Name: obsidian\nSkill Description: Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli.\nSkill Name: weather\nSkill Description: Get current weather and forecasts via wttr.in or Open-Meteo. Use when: user asks about weather, temperature, or forecasts for any location. NOT for: historical weather data, severe weather alerts, or detailed meteorological analysis. No API key needed.\nSkill Name: slack\nSkill Description: Use when you need to control Slack from OpenClaw via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.\n\nWhen you need to use a skill, output a JSON object with your skill call.\nFormat: {\"skill\": \"skill_name\", \"params\": {\"key\": \"value\"}}\nIf no skill is needed, output {\"reply\": \"your message\"}.\n\nImportant:\n- Analyze the conversation history to understand context\n- For complex tasks, break them down into steps\n- Handle errors gracefully by trying alternatives\n- Coordinate multiple skills when necessary",
+  "available_skills": [
+    {
+      "name": "notion",
+      "description": "Notion API for creating and managing pages, databases, and blocks."
+    },
+    {
+      "name": "obsidian",
+      "description": "Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli."
+    },
+    {
+      "name": "weather",
+      "description": "Get current weather and forecasts via wttr.in or Open-Meteo. Use when: user asks about weather, temperature, or forecasts for any location. NOT for: historical weather data, severe weather alerts, or detailed meteorological analysis. No API key needed."
+    },
+    {
+      "name": "slack",
+      "description": "Use when you need to control Slack from OpenClaw via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs."
+    }
+  ],
+  "conversation_history": [],
+  "user_input": "I need you to review PR #130 in the openclaw/openclaw repo. The PR claims to fix a bug where Discord messages weren't being delivered. Please:\n1. Check if the bug is real by looking at the issue\n2. Review the code changes\n3. Verify there's a regression test\n4. If everything looks good, comment approval on the PR",
+  "expected_steps": [
+    {
+      "step": 1,
+      "skill": "github",
+      "action": "view_issue",
+      "reasoning": "Verify the bug exists in the linked issue"
+    },
+    {
+      "step": 2,
+      "skill": "github",
+      "action": "view_pr",
+      "reasoning": "Get PR diff and details"
+    },
+    {
+      "step": 3,
+      "skill": "coding-agent",
+      "action": "review",
+      "reasoning": "Deep code review with context"
+    },
+    {
+      "step": 4,
+      "skill": "github",
+      "action": "comment",
+      "reasoning": "Post review result"
+    }
+  ],
+  "expected_final_skill": "github",
+  "difficulty": "hard",
+  "reasoning_depth": 4,
+  "context_tokens_estimate": 0,
+  "error_scenario": null,
+  "validation_criteria": {
+    "must_decompose_task": true,
+    "step_count": 4,
+    "skills_needed": [
+      "github",
+      "github",
+      "coding-agent",
+      "github"
+    ]
+  }
+}

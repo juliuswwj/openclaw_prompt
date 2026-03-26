@@ -1,0 +1,22 @@
+# API 端点配置
+endpoints:
+  - name: openai
+    base: https://api.openai.com/v1
+    key: ${OPENAI_API_KEY}
+    models:
+      - gpt-4o
+      - gpt-4o-mini
+
+  - name: deepseek
+    base: https://api.deepseek.com/v1
+    key: ${DEEPSEEK_API_KEY}
+    models:
+      - deepseek-chat
+
+# 评估配置
+evaluation:
+  prompts_dir: src/prompts
+  output_dir: results
+  concurrency: 1
+  timeout: 60
+  retries: 3

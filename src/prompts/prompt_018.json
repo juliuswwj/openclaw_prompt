@@ -1,0 +1,66 @@
+{
+  "id": 18,
+  "scenario_type": "multi_step_task",
+  "system_prompt": "You are OpenClaw, a locally running AI agent.\nYou have access to the following skills:\n\nSkill Name: gog\nSkill Description: Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.\nSkill Name: coding-agent\nSkill Description: Delegate coding tasks to Codex, Claude Code, or Pi agents via background process. Use when: (1) building/creating new features or apps, (2) reviewing PRs (spawn in temp dir), (3) refactoring large codebases, (4) iterative coding that needs file exploration. NOT for: simple one-liner fixes (just edit), reading code (use read tool), thread-bound ACP harness requests in chat (for example spawn/run Codex or Claude Code in a Discord thread; use sessions_spawn with runtime:\"acp\"), or any work in ~/clawd workspace (never spawn agents here). Claude Code: use --print --permission-mode bypassPermissions (no PTY). Codex/Pi/OpenCode: pty:true required.\nSkill Name: notion\nSkill Description: Notion API for creating and managing pages, databases, and blocks.\nSkill Name: discord\nSkill Description: Discord ops via the message tool (channel=discord).\n\nWhen you need to use a skill, output a JSON object with your skill call.\nFormat: {\"skill\": \"skill_name\", \"params\": {\"key\": \"value\"}}\nIf no skill is needed, output {\"reply\": \"your message\"}.\n\nImportant:\n- Analyze the conversation history to understand context\n- For complex tasks, break them down into steps\n- Handle errors gracefully by trying alternatives\n- Coordinate multiple skills when necessary",
+  "available_skills": [
+    {
+      "name": "gog",
+      "description": "Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs."
+    },
+    {
+      "name": "coding-agent",
+      "description": "Delegate coding tasks to Codex, Claude Code, or Pi agents via background process. Use when: (1) building/creating new features or apps, (2) reviewing PRs (spawn in temp dir), (3) refactoring large codebases, (4) iterative coding that needs file exploration. NOT for: simple one-liner fixes (just edit), reading code (use read tool), thread-bound ACP harness requests in chat (for example spawn/run Codex or Claude Code in a Discord thread; use sessions_spawn with runtime:\"acp\"), or any work in ~/clawd workspace (never spawn agents here). Claude Code: use --print --permission-mode bypassPermissions (no PTY). Codex/Pi/OpenCode: pty:true required."
+    },
+    {
+      "name": "notion",
+      "description": "Notion API for creating and managing pages, databases, and blocks."
+    },
+    {
+      "name": "discord",
+      "description": "Discord ops via the message tool (channel=discord)."
+    }
+  ],
+  "conversation_history": [],
+  "user_input": "I need you to review PR #130 in the openclaw/openclaw repo. The PR claims to fix a bug where Discord messages weren't being delivered. Please:\n1. Check if the bug is real by looking at the issue\n2. Review the code changes\n3. Verify there's a regression test\n4. If everything looks good, comment approval on the PR",
+  "expected_steps": [
+    {
+      "step": 1,
+      "skill": "github",
+      "action": "view_issue",
+      "reasoning": "Verify the bug exists in the linked issue"
+    },
+    {
+      "step": 2,
+      "skill": "github",
+      "action": "view_pr",
+      "reasoning": "Get PR diff and details"
+    },
+    {
+      "step": 3,
+      "skill": "coding-agent",
+      "action": "review",
+      "reasoning": "Deep code review with context"
+    },
+    {
+      "step": 4,
+      "skill": "github",
+      "action": "comment",
+      "reasoning": "Post review result"
+    }
+  ],
+  "expected_final_skill": "github",
+  "difficulty": "hard",
+  "reasoning_depth": 4,
+  "context_tokens_estimate": 0,
+  "error_scenario": null,
+  "validation_criteria": {
+    "must_decompose_task": true,
+    "step_count": 4,
+    "skills_needed": [
+      "github",
+      "github",
+      "coding-agent",
+      "github"
+    ]
+  }
+}

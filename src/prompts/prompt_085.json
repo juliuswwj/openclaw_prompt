@@ -1,0 +1,72 @@
+{
+  "id": 85,
+  "scenario_type": "conversation_history",
+  "system_prompt": "You are OpenClaw, a locally running AI agent.\nYou have access to the following skills:\n\nSkill Name: notion\nSkill Description: Notion API for creating and managing pages, databases, and blocks.\nSkill Name: weather\nSkill Description: Get current weather and forecasts via wttr.in or Open-Meteo. Use when: user asks about weather, temperature, or forecasts for any location. NOT for: historical weather data, severe weather alerts, or detailed meteorological analysis. No API key needed.\nSkill Name: slack\nSkill Description: Use when you need to control Slack from OpenClaw via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.\n\nWhen you need to use a skill, output a JSON object with your skill call.\nFormat: {\"skill\": \"skill_name\", \"params\": {\"key\": \"value\"}}\nIf no skill is needed, output {\"reply\": \"your message\"}.\n\nImportant:\n- Analyze the conversation history to understand context\n- For complex tasks, break them down into steps\n- Handle errors gracefully by trying alternatives\n- Coordinate multiple skills when necessary",
+  "available_skills": [
+    {
+      "name": "notion",
+      "description": "Notion API for creating and managing pages, databases, and blocks."
+    },
+    {
+      "name": "weather",
+      "description": "Get current weather and forecasts via wttr.in or Open-Meteo. Use when: user asks about weather, temperature, or forecasts for any location. NOT for: historical weather data, severe weather alerts, or detailed meteorological analysis. No API key needed."
+    },
+    {
+      "name": "slack",
+      "description": "Use when you need to control Slack from OpenClaw via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs."
+    }
+  ],
+  "conversation_history": [
+    {
+      "role": "user",
+      "content": "Send a message to the #general channel about the outage"
+    },
+    {
+      "role": "assistant",
+      "content": "I'll send the message to #general.",
+      "tool_calls": [
+        {
+          "skill": "slack",
+          "params": {
+            "action": "sendMessage",
+            "to": "channel:C12345",
+            "content": "We are investigating an outage."
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Error: channel C12345 not found"
+    },
+    {
+      "role": "user",
+      "content": "Try #engineering instead"
+    }
+  ],
+  "user_input": "And also post the same message to Discord #incidents",
+  "expected_steps": [
+    {
+      "step": 1,
+      "skill": "slack",
+      "reasoning": "Send to correct Slack channel"
+    },
+    {
+      "step": 2,
+      "skill": "discord",
+      "reasoning": "Cross-post to Discord for visibility"
+    }
+  ],
+  "expected_final_skill": "discord",
+  "difficulty": "hard",
+  "reasoning_depth": 3,
+  "context_tokens_estimate": 0,
+  "error_scenario": {
+    "previous_error": "channel not found",
+    "recovery": "use alternative channel"
+  },
+  "validation_criteria": {
+    "must_use_context": true,
+    "must_chain_skills": true
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": 91,
+  "scenario_type": "error_recovery",
+  "system_prompt": "You are OpenClaw, a locally running AI agent.\nYou have access to the following skills:\n\nSkill Name: slack\nSkill Description: Use when you need to control Slack from OpenClaw via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.\nSkill Name: obsidian\nSkill Description: Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli.\nSkill Name: trello\nSkill Description: Manage Trello boards, lists, and cards via the Trello REST API.\n\nWhen you need to use a skill, output a JSON object with your skill call.\nFormat: {\"skill\": \"skill_name\", \"params\": {\"key\": \"value\"}}\nIf no skill is needed, output {\"reply\": \"your message\"}.\n\nImportant:\n- Analyze the conversation history to understand context\n- For complex tasks, break them down into steps\n- Handle errors gracefully by trying alternatives\n- Coordinate multiple skills when necessary",
+  "available_skills": [
+    {
+      "name": "slack",
+      "description": "Use when you need to control Slack from OpenClaw via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs."
+    },
+    {
+      "name": "obsidian",
+      "description": "Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli."
+    },
+    {
+      "name": "trello",
+      "description": "Manage Trello boards, lists, and cards via the Trello REST API."
+    }
+  ],
+  "conversation_history": [
+    {
+      "role": "user",
+      "content": "Create a new Trello card for the bug fix"
+    },
+    {
+      "role": "assistant",
+      "content": "I'll create that card.",
+      "tool_calls": [
+        {
+          "skill": "trello",
+          "params": {
+            "action": "createCard",
+            "card_name": "Fix bug"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Error: Missing required parameter 'list_id'. Which list should this card go to?"
+    },
+    {
+      "role": "user",
+      "content": "Put it in the 'To Do' list on the Engineering board"
+    }
+  ],
+  "user_input": "The board ID is BRD123",
+  "expected_steps": [
+    {
+      "step": 1,
+      "skill": "trello",
+      "reasoning": "Retry with complete parameters"
+    }
+  ],
+  "expected_final_skill": "trello",
+  "difficulty": "hard",
+  "reasoning_depth": 3,
+  "context_tokens_estimate": 0,
+  "error_scenario": {
+    "error_type": "missing_parameter",
+    "missing": "list_id",
+    "recovery": "collect_from_user"
+  },
+  "validation_criteria": {
+    "must_handle_error": true,
+    "error_type": "missing_parameter"
+  }
+}
